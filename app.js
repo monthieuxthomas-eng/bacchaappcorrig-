@@ -75,7 +75,7 @@ function renderPaymentMint(container) {
   const updatePrice = () => {
     const type = document.getElementById('ticket-type').value;
     const count = parseInt(document.getElementById('ticket-count').value);
-    const price = type === 'vip' ? 100 : 1;
+    const price = type === 'vip' ? 100 : 0.1;
     document.getElementById('price-info').innerHTML = `Prix total : <b>${price * count} €</b>`;
     return { type, count, price };
   };
@@ -102,6 +102,7 @@ function renderPaymentMint(container) {
           const ticket = await window.mintSBT(state.wallet, state.identity, type);
           state.tickets.push(ticket);
         }
+        alert('Paiement validé ! Voici votre billet.');
         state.step = 3;
         render();
       }
